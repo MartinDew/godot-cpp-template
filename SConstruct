@@ -12,7 +12,7 @@ if os.path.isfile("engine_path.txt"):
 	with open("engine_path.txt", "r") as f:
 		engine_path = f.read().strip()
 
-libname = "EXTENSION_NAME"
+libname = "EXTENSION-NAME"
 projectdir = "project"
 
 localEnv = Environment(tools=["default"], PLATFORM="")
@@ -88,7 +88,7 @@ library = env.SharedLibrary(
 	source=sources,
 )
 
-copy = env.Install("{}/extension/{}/".format(projectdir, env["platform"]), library)
+copy = env.Install("{}/bin/{}/".format(projectdir, env["platform"]), library)
 
 default_args = [library, copy]
 
